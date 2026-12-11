@@ -1,25 +1,28 @@
 /* Graphite | Firefox browser chrome */
 @media not (forced-colors: active) {
   :root {
-    --toolbar-bgcolor: #232325 !important;
+    --toolbar-bgcolor: #17171a !important;
     --toolbar-color: #eeeeef !important;
-    --toolbar-field-background-color: #323234 !important;
+    --toolbar-field-background-color: #202025 !important;
     --toolbar-field-color: #f6f6f6 !important;
-    --toolbar-field-focus-background-color: #353537 !important;
+    --toolbar-field-focus-background-color: #26262b !important;
     --toolbar-field-focus-color: white !important;
-    --lwt-accent-color: #202022 !important;
+    --lwt-accent-color: #141417 !important;
     --lwt-text-color: #eeeeef !important;
-    --sidebar-background-color: #232325 !important;
+    --sidebar-background-color: #17171a !important;
     --sidebar-text-color: #eeeeef !important;
-    --sidebar-border-color: #474749 !important;
+    --sidebar-border-color: #35353a !important;
   }
   #navigator-toolbox, #nav-bar, #PersonalToolbar, #sidebar-container {
-    background: #232325 !important;
+    background: #17171a !important;
     color: #eeeeef !important;
   }
   #urlbar {
     color-scheme: dark;
-    --urlbar-background-color: #323234 !important;
+    --urlbar-background-color: #202025 !important;
+    --urlbar-background-color-focus: #26262b !important;
+    --urlbar-background-border: 1px solid #3c3c43 !important;
+    --urlbar-background-border-radius: 8px !important;
   }
   #tabbrowser-tabs[orient="vertical"] {
     & .tabbrowser-tab[selected] .tab-icon-image {
@@ -45,13 +48,13 @@
     }
   }
   .tabbrowser-tab[selected] .tab-background {
-    background: #414143 !important;
+    background: #303036 !important;
     border-inline-start: 2px solid #eeeeef !important;
     border-radius: 6px !important;
   }
   .tabbrowser-tab .tab-label { color: #dedede !important; }
 }
-/* Native macOS behind-window material for the toolbar and right rail. */
+/* Native macOS behind-window material for the toolbar and sidebar. */
 @media (-moz-platform: macos) and (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
   :root#main-window {
     appearance: -moz-sidebar !important;
@@ -63,16 +66,10 @@
     background: transparent !important;
   }
   #nav-bar, #sidebar-container {
-    background-color: rgb(22 22 25 / 52%) !important;
+    background-color: rgb(14 14 17 / 87%) !important;
   }
   #sidebar-container { box-shadow: inset -1px 0 #ffffff24; }
   #sidebar-container[sidebar-positionend] { box-shadow: inset 1px 0 #ffffff24; }
-  #urlbar:not([popover-open]) .urlbar-background {
-    background: linear-gradient(#ffffff10, #ffffff04), #202022b8 !important;
-    border-radius: 10px !important;
-    box-shadow: inset 0 0 0 1px #ffffff2b, 0 1px 3px #0003;
-    backdrop-filter: blur(12px);
-  }
 }
 /* Keep one native New Tab control above the scrolling tab list. */
 #tabbrowser-tabs[orient="vertical"] > #vertical-tabs-newtab-button {
@@ -131,14 +128,14 @@
 @media (forced-colors: none) {
   :root:not([customizing], [inDOMFullscreen]) #search-container:focus-within > #searchbar-new {
     --urlbar-height: 52px;
-    --urlbar-background-color-focus: #282726;
+    --urlbar-background-color-focus: #1d1d22;
     --urlbar-background-border-radius: 16px;
     --urlbar-background-border-open: 1px solid #716052;
     --urlbar-background-box-shadow-open: 0 16px 42px #0006;
     color: #fff5ec;
     & input { font-size: 17px; caret-color: #ffa45f; }
     & .urlbar-background {
-      background: #282726 !important;
+      background: #1d1d22 !important;
       outline: none !important;
     }
     &:not([popover-open]) .urlbar-background {
@@ -218,8 +215,8 @@
 
     &::view-transition-old(root),
     &::view-transition-new(root) {
-      animation-duration: 140ms !important;
-      animation-timing-function: ease-in-out !important;
+      animation-duration: 200ms !important;
+      animation-timing-function: cubic-bezier(.4, 0, .25, 1) !important;
     }
   }
 }
@@ -242,7 +239,7 @@
         pointer-events: auto;
       }
 
-      --toolbar-overlay-background: #232325;
+      --toolbar-overlay-background: #17171a;
       @media (forced-colors: active) {
         --toolbar-overlay-background: Canvas;
       }

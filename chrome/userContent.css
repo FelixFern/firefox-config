@@ -10,9 +10,9 @@
     :root, body {
       color-scheme: dark;
       --newtab-text-primary-color: #e7e7eb !important;
-      --newtab-background-color: #1d1d21 !important;
+      --newtab-background-color: #141417 !important;
       --focus-outline-color: #b8b8c1 !important;
-      background: #1d1d21 !important;
+      background: #141417 !important;
       color: #e7e7eb !important;
     }
   }
