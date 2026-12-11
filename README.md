@@ -1,8 +1,9 @@
 # Firefox configuration
 
 A compact Firefox layout for macOS. The left sidebar holds vertical tabs,
-the address field, Back, and a Bookmarks folder shortcut at the bottom.
-Click the folder to open or close Firefox’s native Bookmarks panel.
+Back above the address field, and a Bookmarks folder shortcut at the bottom.
+Click the folder to open or close Firefox’s native Bookmarks panel. Drag the
+edge between the expanded sidebar and the page to adjust its width.
 
 Move the pointer to the top edge to reveal the toolbar. Press **⌘T** to open
 a New Tab and focus the address field, or **⌘E** to focus the current address.

@@ -158,7 +158,7 @@
   }
 }
 
-/* Place the native address field above the expanded vertical tabs. */
+/* Stack Back and the address field above the expanded vertical tabs. */
 @supports (width: anchor-size(width)) {
   @media -moz-pref("sidebar.verticalTabs") {
     :root:not([customizing], [inDOMFullscreen], [popup-window], [mini-window]):has(#sidebar-container[sidebar-launcher-expanded]:not([hidden])) {
@@ -168,7 +168,7 @@
         anchor-name: --address-sidebar;
       }
       #sidebar-container > sidebar-main {
-        padding-block-start: calc(var(--urlbar-height) + 2 * var(--sidebar-address-gap));
+        padding-block-start: calc(var(--sidebar-back-size) + var(--urlbar-height) + 3 * var(--sidebar-address-gap));
       }
       #navigator-toolbox {
         z-index: 4 !important;
@@ -176,26 +176,41 @@
       #back-button {
         position: fixed !important;
         position-anchor: --address-sidebar;
-        top: calc(anchor(top) + var(--urlbar-height) + 2 * var(--sidebar-address-gap));
+        top: calc(anchor(top) + var(--sidebar-address-gap));
         left: calc(anchor(left) + var(--sidebar-address-gap));
         width: var(--sidebar-back-size);
         height: var(--sidebar-back-size);
         margin: 0 !important;
         pointer-events: auto;
       }
-      #vertical-tabs-newtab-button {
-        margin-inline-start: calc(var(--sidebar-address-gap) + var(--sidebar-back-size)) !important;
-      }
       #urlbar-container {
         position: fixed !important;
         position-anchor: --address-sidebar;
-        top: calc(anchor(top) + var(--sidebar-address-gap));
+        top: calc(anchor(top) + var(--sidebar-back-size) + 2 * var(--sidebar-address-gap));
         left: calc(anchor(left) + var(--sidebar-address-gap));
         width: calc(anchor-size(width) - 2 * var(--sidebar-address-gap)) !important;
         min-width: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
       }
+    }
+  }
+}
+
+/* Enlarge the native drag target without adding a gap beside the page. */
+@media -moz-pref("sidebar.verticalTabs") {
+  #sidebar-container[sidebar-launcher-expanded] + #sidebar-launcher-splitter:not([hidden]) {
+    --splitter-width: 9px !important;
+    cursor: ew-resize !important;
+    background-clip: content-box !important;
+    padding-inline: 4px !important;
+    box-sizing: border-box;
+    transition-duration: 120ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #sidebar-launcher-splitter {
+      transition: none !important;
     }
   }
 }
@@ -215,8 +230,8 @@
 
     &::view-transition-old(root),
     &::view-transition-new(root) {
-      animation-duration: 200ms !important;
-      animation-timing-function: cubic-bezier(.4, 0, .25, 1) !important;
+      animation-duration: 240ms !important;
+      animation-timing-function: cubic-bezier(.45, 0, .55, 1) !important;
     }
   }
 }
