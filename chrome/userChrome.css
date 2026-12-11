@@ -1,0 +1,322 @@
+/* Graphite | Firefox browser chrome */
+@media not (forced-colors: active) {
+  :root {
+    --toolbar-bgcolor: #232325 !important;
+    --toolbar-color: #eeeeef !important;
+    --toolbar-field-background-color: #323234 !important;
+    --toolbar-field-color: #f6f6f6 !important;
+    --toolbar-field-focus-background-color: #353537 !important;
+    --toolbar-field-focus-color: white !important;
+    --lwt-accent-color: #202022 !important;
+    --lwt-text-color: #eeeeef !important;
+    --sidebar-background-color: #232325 !important;
+    --sidebar-text-color: #eeeeef !important;
+    --sidebar-border-color: #474749 !important;
+  }
+  #navigator-toolbox, #nav-bar, #PersonalToolbar, #sidebar-container {
+    background: #232325 !important;
+    color: #eeeeef !important;
+  }
+  #urlbar {
+    color-scheme: dark;
+    --urlbar-background-color: #323234 !important;
+  }
+  #tabbrowser-tabs[orient="vertical"] {
+    & .tabbrowser-tab[selected] .tab-icon-image {
+      filter: none !important;
+      opacity: 1 !important;
+    }
+    & .tabbrowser-tab[selected] .tab-label {
+      color: #fff5ed !important;
+      font-weight: 600;
+    }
+    & .tabbrowser-tab[selected] .tab-background {
+      background: #ffffff22 !important;
+      border: 1px solid #ffffff24 !important;
+      border-radius: 8px !important;
+    }
+    & .tabbrowser-tab:not([selected]):hover .tab-background {
+      background: #ffffff13 !important;
+      border-radius: 8px !important;
+    }
+    & > #vertical-tabs-newtab-button {
+      color: #e4e4e7 !important;
+      border-radius: 10px !important;
+    }
+  }
+  .tabbrowser-tab[selected] .tab-background {
+    background: #414143 !important;
+    border-inline-start: 2px solid #eeeeef !important;
+    border-radius: 6px !important;
+  }
+  .tabbrowser-tab .tab-label { color: #dedede !important; }
+}
+/* Native macOS behind-window material for the toolbar and right rail. */
+@media (-moz-platform: macos) and (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+  :root#main-window {
+    appearance: -moz-sidebar !important;
+    background-color: transparent !important;
+    --lwt-accent-color: transparent !important;
+  }
+  #main-window body, #navigator-toolbox, #browser, #browser-panel,
+  #nav-bar, #sidebar-container, #sidebar-container > sidebar-main {
+    background: transparent !important;
+  }
+  #nav-bar, #sidebar-container {
+    background-color: rgb(22 22 25 / 52%) !important;
+  }
+  #sidebar-container { box-shadow: inset -1px 0 #ffffff24; }
+  #sidebar-container[sidebar-positionend] { box-shadow: inset 1px 0 #ffffff24; }
+  #urlbar:not([popover-open]) .urlbar-background {
+    background: linear-gradient(#ffffff10, #ffffff04), #202022b8 !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 1px #ffffff2b, 0 1px 3px #0003;
+    backdrop-filter: blur(12px);
+  }
+}
+/* Keep one native New Tab control above the scrolling tab list. */
+#tabbrowser-tabs[orient="vertical"] > #vertical-tabs-newtab-button {
+  display: flex !important;
+  order: -1;
+}
+#tabbrowser-tabs[orient="vertical"] #tabs-newtab-button {
+  display: none !important;
+}
+
+/* The rail already has a New Tab control. */
+@media -moz-pref("sidebar.verticalTabs") {
+  :root:not([customizing]):has(#sidebar-container:not([hidden])) #nav-bar #new-tab-button { display: none !important; }
+}
+
+@media (forced-colors: none) {
+  :root { --focus-outline-color: #ff9b57 !important; }
+  .tabbrowser-tab[selected] .tab-background { border-inline-start-color: #ff9b57 !important; }
+  #urlbar[focused] {
+    --urlbar-background-box-shadow-open: none !important;
+    --urlbar-background-border-focused: 1px solid #909097 !important;
+    --urlbar-background-outline-focused: none !important;
+    --urlbar-input-container-outline-open-focused: 1px solid #909097 !important;
+    --urlbar-input-container-outline-offset-open: -1px !important;
+  }
+  #urlbar[focused]:not([popover-open]) > .urlbar-background {
+    box-shadow: none;
+  }
+}
+
+/* The dedicated search field floats while the address bar keeps its place. */
+:root:not([customizing]) #search-container {
+  position: fixed !important;
+  inset: 10vh auto auto -200vw !important;
+  width: min(640px, 88vw) !important;
+  margin: 0 !important;
+}
+:root:not([customizing]) #search-container:focus-within {
+  inset: clamp(60px, 19vh, 200px) 0 auto !important;
+  margin-inline: auto !important;
+  z-index: 10;
+}
+:root:has(#search-container:focus-within) #navigator-toolbox { z-index: 5 !important; }
+:root:has(#search-container:focus-within) :is(#navigator-toolbox, #nav-bar, #nav-bar-customization-target) {
+  overflow: visible !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --sidebar-motion-duration-enter: 240ms !important;
+    --sidebar-motion-duration-exit: 220ms !important;
+    --sidebar-motion-easing: cubic-bezier(.22,.68,.18,1) !important;
+  }
+}
+
+/* The input and native results share a surface and focus treatment. */
+@media (forced-colors: none) {
+  :root:not([customizing], [inDOMFullscreen]) #search-container:focus-within > #searchbar-new {
+    --urlbar-height: 52px;
+    --urlbar-background-color-focus: #282726;
+    --urlbar-background-border-radius: 16px;
+    --urlbar-background-border-open: 1px solid #716052;
+    --urlbar-background-box-shadow-open: 0 16px 42px #0006;
+    color: #fff5ec;
+    & input { font-size: 17px; caret-color: #ffa45f; }
+    & .urlbar-background {
+      background: #282726 !important;
+      outline: none !important;
+    }
+    &:not([popover-open]) .urlbar-background {
+      border: 1px solid #b88056 !important;
+      border-radius: 16px !important;
+      box-shadow: 0 12px 36px #0005, inset 0 1px #ffffff12 !important;
+    }
+    & .urlbar-input-container {
+      outline: none !important;
+      box-shadow: inset 0 -1px #ffab6c55;
+    }
+    & .urlbarView { color: #f4eee8; }
+    & .urlbarView-row-inner { border-radius: 8px !important; }
+    & .urlbarView-row[selected] > .urlbarView-row-inner {
+      background-color: #493a30 !important;
+      box-shadow: inset 3px 0 #ff9b57;
+      color: #fff5ec !important;
+    }
+    & .urlbarView-url { color: #d8b79e !important; }
+  }
+}
+
+/* Place the native address field above the expanded vertical tabs. */
+@supports (width: anchor-size(width)) {
+  @media -moz-pref("sidebar.verticalTabs") {
+    :root:not([customizing], [inDOMFullscreen], [popup-window], [mini-window]):has(#sidebar-container[sidebar-launcher-expanded]:not([hidden])) {
+      --sidebar-address-gap: 8px;
+      --sidebar-back-size: var(--urlbar-height);
+      #sidebar-container {
+        anchor-name: --address-sidebar;
+      }
+      #sidebar-container > sidebar-main {
+        padding-block-start: calc(var(--urlbar-height) + 2 * var(--sidebar-address-gap));
+      }
+      #navigator-toolbox {
+        z-index: 4 !important;
+      }
+      #back-button {
+        position: fixed !important;
+        position-anchor: --address-sidebar;
+        top: calc(anchor(top) + var(--urlbar-height) + 2 * var(--sidebar-address-gap));
+        left: calc(anchor(left) + var(--sidebar-address-gap));
+        width: var(--sidebar-back-size);
+        height: var(--sidebar-back-size);
+        margin: 0 !important;
+        pointer-events: auto;
+      }
+      #vertical-tabs-newtab-button {
+        margin-inline-start: calc(var(--sidebar-address-gap) + var(--sidebar-back-size)) !important;
+      }
+      #urlbar-container {
+        position: fixed !important;
+        position-anchor: --address-sidebar;
+        top: calc(anchor(top) + var(--sidebar-address-gap));
+        left: calc(anchor(left) + var(--sidebar-address-gap));
+        width: calc(anchor-size(width) - 2 * var(--sidebar-address-gap)) !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  }
+}
+
+/* Fade between sidebar layouts at their settled positions. */
+@media (prefers-reduced-motion: no-preference) and -moz-pref("sidebar.verticalTabs") {
+  :root:active-view-transition {
+    view-transition-name: root !important;
+
+    :is(#sidebar-container, #sidebar-box, #tabbrowser-tabbox) {
+      view-transition-name: none !important;
+    }
+
+    &::view-transition-group(root) {
+      animation: none !important;
+    }
+
+    &::view-transition-old(root),
+    &::view-transition-new(root) {
+      animation-duration: 140ms !important;
+      animation-timing-function: ease-in-out !important;
+    }
+  }
+}
+
+/* Keep the toolbar off the page until the top edge or a toolbar control is used. */
+@supports (width: anchor-size(width)) {
+  @media -moz-pref("sidebar.verticalTabs") {
+    :root:not([customizing], [inDOMFullscreen], [inFullscreen], [popup-window], [mini-window]):has(#sidebar-container:not([hidden])) #navigator-toolbox {
+      position: fixed !important;
+      z-index: 4 !important;
+      inset: 0 0 auto !important;
+      pointer-events: none;
+      background: transparent !important;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 5px;
+        pointer-events: auto;
+      }
+
+      --toolbar-overlay-background: #232325;
+      @media (forced-colors: active) {
+        --toolbar-overlay-background: Canvas;
+      }
+
+      :root:has(#sidebar-container[sidebar-launcher-expanded]) & #urlbar-container {
+        pointer-events: auto;
+      }
+
+      /* Keep the overlay open for keyboard navigation and open menus. In the
+       * expanded sidebar the address field can be used independently. */
+      &:is(
+        :hover:not(:has(:is(#urlbar-container, #back-button):hover)),
+        :focus-within:not(:has(:is(#urlbar-container, #back-button):focus-within)),
+        :has(#nav-bar [open="true"])
+      ),
+      :root:not(:has(#sidebar-container[sidebar-launcher-expanded])) &:is(:hover, :focus-within) {
+        --toolbar-overlay-opacity: 1;
+        #nav-bar {
+          pointer-events: auto;
+        }
+      }
+
+      &:not([customizing]) {
+        #nav-bar {
+          background-color: color-mix(in srgb, var(--toolbar-overlay-background) calc(100% * var(--toolbar-overlay-opacity, 0)), transparent) !important;
+          border-color: transparent !important;
+          box-shadow: none !important;
+        }
+
+        #nav-bar > :not(#nav-bar-customization-target),
+        #nav-bar-customization-target > :not(#urlbar-container, #back-button),
+        :root:not(:has(#sidebar-container[sidebar-launcher-expanded])) & :is(#urlbar-container, #back-button) {
+          opacity: var(--toolbar-overlay-opacity, 0) !important;
+
+          &[disabled="true"] {
+            opacity: calc(var(--toolbar-overlay-opacity, 0) * .4) !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Use a folder for the native Bookmarks shortcut in the sidebar footer. */
+moz-button[view="viewBookmarksSidebar"] {
+  --button-icon-content: url("chrome://global/skin/icons/folder.svg") !important;
+}
+
+/* Dock Firefox's live bookmark tree below the tabs, inside the expanded rail. */
+@supports (width: anchor-size(width)) {
+  @media -moz-pref("sidebar.verticalTabs") {
+    :root:not([customizing], [inDOMFullscreen], [popup-window], [mini-window]):has(#sidebar-container[sidebar-launcher-expanded]:not([hidden])):has(#sidebar-box[sidebarcommand="viewBookmarksSidebar"]:not([hidden])) {
+      --bookmark-dock-height: clamp(125px, 33vh, 300px);
+      --bookmark-dock-gap: 8px;
+
+      #sidebar-container > sidebar-main {
+        padding-block-end: calc(var(--bookmark-dock-height) + 2 * var(--bookmark-dock-gap));
+      }
+
+      #sidebar-box[sidebarcommand="viewBookmarksSidebar"] {
+        position: fixed !important;
+        position-anchor: --address-sidebar;
+        bottom: calc(anchor(bottom) + var(--bookmark-dock-gap));
+        left: calc(anchor(left) + var(--bookmark-dock-gap));
+        width: calc(anchor-size(width) - 2 * var(--bookmark-dock-gap)) !important;
+        min-width: 0 !important;
+        height: var(--bookmark-dock-height);
+        padding: 0 !important;
+        z-index: 3 !important;
+      }
+
+      #sidebar-splitter {
+        display: none !important;
+      }
+    }
+  }
+}

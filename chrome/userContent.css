@@ -1,0 +1,19 @@
+/* Keep New Tab and Firefox Home clear for the sidebar address field. */
+@-moz-document url("about:newtab"), url("about:home") {
+  .logo-and-wordmark-wrapper,
+  .search-wrapper,
+  content-search-handoff-ui {
+    display: none !important;
+  }
+
+  @media (forced-colors: none) {
+    :root, body {
+      color-scheme: dark;
+      --newtab-text-primary-color: #e7e7eb !important;
+      --newtab-background-color: #1d1d21 !important;
+      --focus-outline-color: #b8b8c1 !important;
+      background: #1d1d21 !important;
+      color: #e7e7eb !important;
+    }
+  }
+}

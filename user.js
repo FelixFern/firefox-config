@@ -1,0 +1,23 @@
+// Minimal Firefox layout. Firefox reads these preferences at startup.
+user_pref("sidebar.revamp", true);
+user_pref("sidebar.verticalTabs", true);
+user_pref("sidebar.position_start", true);
+user_pref("sidebar.visibility", "always-show");
+user_pref("browser.toolbars.bookmarks.visibility", "never");
+user_pref("browser.newtabpage.activity-stream.showSearch", false);
+user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
+user_pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
+user_pref("browser.newtabpage.activity-stream.feeds.section.highlights", false);
+user_pref("browser.newtabpage.activity-stream.showSponsored", false);
+user_pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
+user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+user_pref("sidebar.main.tools", "bookmarks,history");
+user_pref("widget.macos.titlebar-blend-mode.behind-window", true);
+user_pref("widget.macos.sidebar-blend-mode.behind-window", true);
+user_pref("browser.theme.native-theme", true);
+user_pref("browser.newtabpage.activity-stream.widgets.enabled", false);
+user_pref("browser.newtabpage.activity-stream.showWeather", false);
+user_pref("browser.search.widget.inNavBar", true);
+user_pref("browser.search.widget.new", true);
+user_pref("browser.search.openintab", true);
+user_pref("browser.urlbar.openintab", false);

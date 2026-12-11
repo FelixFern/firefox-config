@@ -1,0 +1,12 @@
+{
+  "toggleSidebarKb": {
+    "key": "e",
+    "modifiers": "accel,shift"
+  },
+  "key_openAddons": {},
+  "focusURLBar": {
+    "key": "e",
+    "modifiers": "accel"
+  },
+  "key_findSelection": {}
+}
