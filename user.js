@@ -3,6 +3,7 @@ user_pref("sidebar.revamp", true);
 user_pref("sidebar.verticalTabs", true);
 user_pref("sidebar.position_start", true);
 user_pref("sidebar.visibility", "always-show");
+user_pref("browser.download.autohideButton", false);
 user_pref("browser.toolbars.bookmarks.visibility", "never");
 user_pref("browser.newtabpage.activity-stream.showSearch", false);
 user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);

@@ -1,7 +1,7 @@
 # Firefox configuration
 
 A compact Firefox layout for macOS. The left sidebar holds vertical tabs,
-Back, Forward, and Reload above the address field, and a Bookmarks folder
+Back, Forward, Reload, and Downloads above the address field, and a Bookmarks folder
 shortcut at the bottom.
 Click the folder to open or close Firefox’s native Bookmarks panel. Drag the
 edge between the expanded sidebar and the page to adjust its width.
