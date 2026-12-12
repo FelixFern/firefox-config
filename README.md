@@ -9,8 +9,9 @@ edge between the expanded sidebar and the page to adjust its width.
 Move the pointer to the top edge to reveal the toolbar. Press **⌘T** to open
 a New Tab and focus the address field, or **⌘E** to focus the current address.
 Use **⌘⇧A** to find an open tab and **⌘⇧E** to toggle the sidebar. The sidebar
-fades between layouts and respects macOS Reduce Motion. New Tab opens to a
-graphite page with a small shortcut guide and the address field ready to type.
+fades between layouts and respects macOS Reduce Motion. The address field expands into a centered input while editing. New Tab and
+the sidebar use a dark, translucent macOS background. Enable Reduce Transparency
+in macOS for solid backgrounds. Websites control their own page backgrounds.
 
 ## Install
 

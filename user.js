@@ -12,6 +12,7 @@ user_pref("browser.newtabpage.activity-stream.showSponsored", false);
 user_pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 user_pref("sidebar.main.tools", "bookmarks,history");
+user_pref("browser.tabs.allow_transparent_browser", true);
 user_pref("widget.macos.titlebar-blend-mode.behind-window", true);
 user_pref("widget.macos.sidebar-blend-mode.behind-window", true);
 user_pref("browser.theme.native-theme", true);

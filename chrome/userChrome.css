@@ -60,14 +60,19 @@
     appearance: -moz-sidebar !important;
     background-color: transparent !important;
     --lwt-accent-color: transparent !important;
+    --tabpanel-background-color: transparent !important;
   }
   #main-window body, #navigator-toolbox, #browser, #browser-panel,
   #nav-bar, #sidebar-container, #sidebar-container > sidebar-main {
     background: transparent !important;
   }
   #nav-bar, #sidebar-container {
-    background-color: rgb(14 14 17 / 87%) !important;
+    background-color: rgb(14 14 17 / 38%) !important;
   }
+  #tabbrowser-tabpanels, .browserStack, browser[transparent="true"] {
+    background: transparent !important;
+  }
+  #tabbrowser-tabpanels .browserContainer { background: rgb(12 12 16 / 42%) !important; }
   #sidebar-container { box-shadow: inset -1px 0 #ffffff24; }
   #sidebar-container[sidebar-positionend] { box-shadow: inset 1px 0 #ffffff24; }
 }
@@ -258,6 +263,9 @@
       }
 
       --toolbar-overlay-background: #17171a;
+      @media (-moz-platform: macos) and (prefers-reduced-transparency: no-preference) {
+        --toolbar-overlay-background: rgb(14 14 17 / 70%);
+      }
       @media (forced-colors: active) {
         --toolbar-overlay-background: Canvas;
       }
@@ -273,7 +281,7 @@
         :focus-within:not(:has(:is(#urlbar-container, #back-button, #forward-button, #stop-reload-button):focus-within)),
         :has(#nav-bar [open="true"])
       ),
-      :root:not(:has(#sidebar-container[sidebar-launcher-expanded])) &:is(:hover, :focus-within) {
+      :root:not(:has(#sidebar-container[sidebar-launcher-expanded])) &:is(:hover, :focus-within):not(:has(#urlbar[focused])) {
         --toolbar-overlay-opacity: 1;
         #nav-bar {
           pointer-events: auto;
@@ -304,4 +312,44 @@
 /* Use a folder for the native Bookmarks shortcut in the sidebar footer. */
 moz-button[view="viewBookmarksSidebar"] {
   --button-icon-content: url("chrome://global/skin/icons/folder.svg") !important;
+}
+
+/* Keep the real location field and its results together while editing. */
+:root#main-window:not([customizing], [inDOMFullscreen], [popup-window], [mini-window]):has(#urlbar[focused]) {
+  #navigator-toolbox {
+    z-index: 5 !important;
+  }
+
+  #navigator-toolbox #nav-bar #urlbar-container {
+    position: fixed !important;
+    position-anchor: auto !important;
+    inset: clamp(52px, 18vh, 190px) auto auto max(6vw, 50vw - 340px) !important;
+    width: min(680px, 88vw) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    z-index: 10;
+  }
+
+  #urlbar {
+    --urlbar-height: 52px;
+    --urlbar-background-border-radius: 14px !important;
+    @media (forced-colors: none) {
+      --urlbar-background-color-focus: #202024 !important;
+      --urlbar-background-border-open: 1px solid #797982;
+    }
+  }
+
+  #urlbar-input {
+    font-size: 18px !important;
+  }
+}
+
+/* Leave room below the toolbar reveal zone in the collapsed sidebar. */
+@media -moz-pref("sidebar.verticalTabs") {
+  #sidebar-container:not([hidden], [sidebar-launcher-expanded]) > sidebar-main {
+    padding-block-start: 18px;
+  }
 }

@@ -18,6 +18,15 @@
   }
 }
 
+@-moz-document url("about:newtab"), url("about:home") {
+  @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+    :root, body {
+      --newtab-background-color: transparent !important;
+      background: transparent !important;
+    }
+  }
+}
+
 /* Keep two useful shortcuts visible on an otherwise quiet New Tab. */
 @-moz-document url("about:newtab") {
   body::after {
@@ -34,6 +43,6 @@
   }
 
   @media (forced-colors: none) {
-    body::after { color: #9b9ba5; }
+    body::after { color: #d0d0d8; }
   }
 }
