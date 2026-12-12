@@ -192,6 +192,7 @@
       #stop-reload-button { --sidebar-nav-slot: 2; }
 
       #urlbar-container {
+        height: var(--urlbar-height);
         position: fixed !important;
         position-anchor: --address-sidebar;
         top: calc(anchor(top) + var(--sidebar-nav-size) + 2 * var(--sidebar-address-gap));
@@ -314,6 +315,41 @@ moz-button[view="viewBookmarksSidebar"] {
   --button-icon-content: url("chrome://global/skin/icons/folder.svg") !important;
 }
 
+/* Leave the field surface in the sidebar while its input is centered. */
+@media -moz-pref("sidebar.verticalTabs") and (forced-colors: none) {
+  :root:not([customizing], [inDOMFullscreen], [popup-window], [mini-window]):has(#sidebar-container[sidebar-launcher-expanded]:not([hidden])) #urlbar-container {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      border: 1px solid #55555e;
+      background: #202025 url("chrome://global/skin/icons/search-glass.svg") 10px center / 16px no-repeat;
+      -moz-context-properties: fill;
+      fill: #dedee5;
+      pointer-events: none;
+    }
+
+    &:has(#urlbar[focused])::before {
+      opacity: .42;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::before {
+        transition: opacity 180ms ease-out;
+      }
+      #urlbar:not([focused]) {
+        animation: sidebar-address-return 150ms ease-out;
+      }
+    }
+  }
+}
+
+@keyframes sidebar-address-return {
+  from { opacity: .42; }
+  to { opacity: 1; }
+}
+
 /* Keep the real location field and its results together while editing. */
 :root#main-window:not([customizing], [inDOMFullscreen], [popup-window], [mini-window]):has(#urlbar[focused]) {
   #navigator-toolbox {
@@ -321,6 +357,10 @@ moz-button[view="viewBookmarksSidebar"] {
   }
 
   #navigator-toolbox #nav-bar #urlbar-container {
+    opacity: 1 !important;
+  }
+
+  #urlbar {
     position: fixed !important;
     position-anchor: auto !important;
     inset: clamp(52px, 18vh, 190px) auto auto max(6vw, 50vw - 340px) !important;
@@ -331,9 +371,6 @@ moz-button[view="viewBookmarksSidebar"] {
     pointer-events: auto !important;
     opacity: 1 !important;
     z-index: 10;
-  }
-
-  #urlbar {
     --urlbar-height: 52px;
     --urlbar-background-border-radius: 14px !important;
     @media (forced-colors: none) {
