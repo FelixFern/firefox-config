@@ -1,13 +1,16 @@
 # Firefox configuration
 
 A compact Firefox layout for macOS. The left sidebar holds vertical tabs,
-Back above the address field, and a Bookmarks folder shortcut at the bottom.
+Back, Forward, and Reload above the address field, and a Bookmarks folder
+shortcut at the bottom.
 Click the folder to open or close Firefox’s native Bookmarks panel. Drag the
 edge between the expanded sidebar and the page to adjust its width.
 
 Move the pointer to the top edge to reveal the toolbar. Press **⌘T** to open
 a New Tab and focus the address field, or **⌘E** to focus the current address.
-The sidebar fades between layouts and respects macOS Reduce Motion. New Tab opens to a plain graphite page with the address field ready to type.
+Use **⌘⇧A** to find an open tab and **⌘⇧E** to toggle the sidebar. The sidebar
+fades between layouts and respects macOS Reduce Motion. New Tab opens to a
+graphite page with a small shortcut guide and the address field ready to type.
 
 ## Install
 

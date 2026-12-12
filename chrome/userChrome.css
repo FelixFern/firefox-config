@@ -158,35 +158,38 @@
   }
 }
 
-/* Stack Back and the address field above the expanded vertical tabs. */
+/* Put the native navigation controls above the sidebar address field. */
 @supports (width: anchor-size(width)) {
   @media -moz-pref("sidebar.verticalTabs") {
     :root:not([customizing], [inDOMFullscreen], [popup-window], [mini-window]):has(#sidebar-container[sidebar-launcher-expanded]:not([hidden])) {
       --sidebar-address-gap: 8px;
-      --sidebar-back-size: var(--urlbar-height);
+      --sidebar-nav-size: var(--urlbar-height);
       #sidebar-container {
         anchor-name: --address-sidebar;
       }
       #sidebar-container > sidebar-main {
-        padding-block-start: calc(var(--sidebar-back-size) + var(--urlbar-height) + 3 * var(--sidebar-address-gap));
+        padding-block-start: calc(var(--sidebar-nav-size) + var(--urlbar-height) + 3 * var(--sidebar-address-gap));
       }
       #navigator-toolbox {
         z-index: 4 !important;
       }
-      #back-button {
+      :is(#back-button, #forward-button, #stop-reload-button) {
         position: fixed !important;
         position-anchor: --address-sidebar;
         top: calc(anchor(top) + var(--sidebar-address-gap));
-        left: calc(anchor(left) + var(--sidebar-address-gap));
-        width: var(--sidebar-back-size);
-        height: var(--sidebar-back-size);
+        left: calc(anchor(left) + var(--sidebar-address-gap) + var(--sidebar-nav-slot, 0) * var(--sidebar-nav-size));
+        width: var(--sidebar-nav-size);
+        height: var(--sidebar-nav-size);
         margin: 0 !important;
         pointer-events: auto;
       }
+      #forward-button { --sidebar-nav-slot: 1; }
+      #stop-reload-button { --sidebar-nav-slot: 2; }
+
       #urlbar-container {
         position: fixed !important;
         position-anchor: --address-sidebar;
-        top: calc(anchor(top) + var(--sidebar-back-size) + 2 * var(--sidebar-address-gap));
+        top: calc(anchor(top) + var(--sidebar-nav-size) + 2 * var(--sidebar-address-gap));
         left: calc(anchor(left) + var(--sidebar-address-gap));
         width: calc(anchor-size(width) - 2 * var(--sidebar-address-gap)) !important;
         min-width: 0 !important;
@@ -266,8 +269,8 @@
       /* Keep the overlay open for keyboard navigation and open menus. In the
        * expanded sidebar the address field can be used independently. */
       &:is(
-        :hover:not(:has(:is(#urlbar-container, #back-button):hover)),
-        :focus-within:not(:has(:is(#urlbar-container, #back-button):focus-within)),
+        :hover:not(:has(:is(#urlbar-container, #back-button, #forward-button, #stop-reload-button):hover)),
+        :focus-within:not(:has(:is(#urlbar-container, #back-button, #forward-button, #stop-reload-button):focus-within)),
         :has(#nav-bar [open="true"])
       ),
       :root:not(:has(#sidebar-container[sidebar-launcher-expanded])) &:is(:hover, :focus-within) {
@@ -285,8 +288,8 @@
         }
 
         #nav-bar > :not(#nav-bar-customization-target),
-        #nav-bar-customization-target > :not(#urlbar-container, #back-button),
-        :root:not(:has(#sidebar-container[sidebar-launcher-expanded])) & :is(#urlbar-container, #back-button) {
+        #nav-bar-customization-target > :not(#urlbar-container, #back-button, #forward-button, #stop-reload-button),
+        :root:not(:has(#sidebar-container[sidebar-launcher-expanded])) & :is(#urlbar-container, #back-button, #forward-button, #stop-reload-button) {
           opacity: var(--toolbar-overlay-opacity, 0) !important;
 
           &[disabled="true"] {

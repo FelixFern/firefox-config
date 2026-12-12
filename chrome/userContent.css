@@ -17,3 +17,23 @@
     }
   }
 }
+
+/* Keep two useful shortcuts visible on an otherwise quiet New Tab. */
+@-moz-document url("about:newtab") {
+  body::after {
+    content: "⌘⇧A  Find an open tab\A ⌘⇧E  Toggle sidebar";
+    position: fixed;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    padding-inline-start: 14px;
+    border-inline-start: 1px solid currentColor;
+    font: 13px / 1.85 system-ui, sans-serif;
+    white-space: pre;
+    pointer-events: none;
+  }
+
+  @media (forced-colors: none) {
+    body::after { color: #9b9ba5; }
+  }
+}
