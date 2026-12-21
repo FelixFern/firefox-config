@@ -8,5 +8,13 @@
     "key": "e",
     "modifiers": "accel"
   },
-  "key_findSelection": {}
+  "key_findSelection": {},
+  "goBackKb": {
+    "keycode": "VK_LEFT",
+    "modifiers": "accel,shift"
+  },
+  "goForwardKb": {
+    "keycode": "VK_RIGHT",
+    "modifiers": "accel,shift"
+  }
 }

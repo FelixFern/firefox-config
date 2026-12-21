@@ -391,3 +391,10 @@ moz-button[view="viewBookmarksSidebar"] {
     padding-block-start: 18px;
   }
 }
+
+/* Frame the page while leaving full-screen content edge to edge. */
+:root:not([inDOMFullscreen], [popup-window], [mini-window]) #tabbrowser-tabbox {
+  margin: 8px !important;
+  border-radius: 12px !important;
+  overflow: clip !important;
+}
