@@ -11,10 +11,10 @@
   "key_findSelection": {},
   "goBackKb": {
     "keycode": "VK_LEFT",
-    "modifiers": "accel,shift"
+    "modifiers": "control,shift"
   },
   "goForwardKb": {
     "keycode": "VK_RIGHT",
-    "modifiers": "accel,shift"
+    "modifiers": "control,shift"
   }
 }

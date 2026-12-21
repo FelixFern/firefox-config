@@ -66,15 +66,13 @@
   #nav-bar, #sidebar-container, #sidebar-container > sidebar-main {
     background: transparent !important;
   }
-  #nav-bar, #sidebar-container {
+  #nav-bar, #main-window #browser {
     background-color: rgb(14 14 17 / 38%) !important;
   }
   #tabbrowser-tabpanels, .browserStack, browser[transparent="true"] {
     background: transparent !important;
   }
-  #tabbrowser-tabpanels .browserContainer { background: rgb(12 12 16 / 42%) !important; }
-  #sidebar-container { box-shadow: inset -1px 0 #ffffff24; }
-  #sidebar-container[sidebar-positionend] { box-shadow: inset 1px 0 #ffffff24; }
+  #tabbrowser-tabpanels .browserContainer { background: rgb(12 12 16 / 7%) !important; }
 }
 /* Keep one native New Tab control above the scrolling tab list. */
 #tabbrowser-tabs[orient="vertical"] > #vertical-tabs-newtab-button {
@@ -397,4 +395,16 @@ moz-button[view="viewBookmarksSidebar"] {
   margin: 8px !important;
   border-radius: 12px !important;
   overflow: clip !important;
+}
+
+@media (forced-colors: none) {
+  #browser { background-color: var(--sidebar-background-color) !important; }
+  #sidebar-container, #tabbrowser-tabbox, #tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  #sidebar-launcher-splitter {
+    background: transparent !important;
+  }
 }
